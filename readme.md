@@ -40,6 +40,7 @@ import elva from '@elva/plugin';
 import settings from './content/_data/settings.json' with { type: 'json' };
 
 export default async function (eleventyConfig) {
+
   // Computed Settings ------------------------------
 
   eleventyConfig.addGlobalData('settings', {
