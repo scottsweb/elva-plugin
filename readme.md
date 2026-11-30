@@ -97,7 +97,7 @@ export default async function (eleventyConfig) {
 All configuration lives in your child project's `content/_data/settings.json`. The plugin is called with no arguments:
 
 ```js
-await eleventyConfig.addPlugin(elva());
+await eleventyConfig.addPlugin(elva);
 ```
 
 Your `content/_data/settings.json` contains all static configuration:
