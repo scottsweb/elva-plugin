@@ -103,15 +103,15 @@ export default async function elva(eleventyConfig) {
 		return fs.readFileSync(pluginPath, 'utf-8');
 	};
 
-	const robotsTemplate = resolveTemplate('robots.njk');
-	const sitemapTemplate = resolveTemplate('sitemap.njk');
-	const sitemapIndexTemplate = resolveTemplate('sitemap-index.njk');
-	const manifestTemplate = resolveTemplate('manifest.njk');
-	const blogrollXMLTemplate = resolveTemplate('blogroll.xml.njk');
-	const searchApiTemplate = resolveTemplate('search.json.njk');
-	const feedXslTemplate = resolveTemplate('feed.xsl.njk');
-	const feedXmlTemplate = resolveTemplate('feed.xml.njk');
-	const feedJsonTemplate = resolveTemplate('feed.json.njk');
+	const robotsTemplate = isTemplateEnabled('robots') ? resolveTemplate('robots.njk') : null;
+	const sitemapTemplate = isTemplateEnabled('sitemap') ? resolveTemplate('sitemap.njk') : null;
+	const sitemapIndexTemplate = isTemplateEnabled('sitemap') ? resolveTemplate('sitemap-index.njk') : null;
+	const manifestTemplate = isTemplateEnabled('manifest') ? resolveTemplate('manifest.njk') : null;
+	const blogrollXMLTemplate = isTemplateEnabled('blogroll') ? resolveTemplate('blogroll.xml.njk') : null;
+	const searchApiTemplate = isTemplateEnabled('search') ? resolveTemplate('search.json.njk') : null;
+	const feedXslTemplate = isTemplateEnabled('feed') ? resolveTemplate('feed.xsl.njk') : null;
+	const feedXmlTemplate = isTemplateEnabled('feed') ? resolveTemplate('feed.xml.njk') : null;
+	const feedJsonTemplate = isTemplateEnabled('feed') ? resolveTemplate('feed.json.njk') : null;
 
 	if (isTemplateEnabled('robots')) {
 		eleventyConfig.addTemplate('robots.njk', robotsTemplate);
