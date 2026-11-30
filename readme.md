@@ -2,7 +2,7 @@
 
 # elva-plugin
 
-- Status: ✅ Active (in testing)
+- Status: ✅ Active
 - Contributors: [@scott](https://toot.scott.ee/@scott)
 - Description: Shared configuration and CLI for [elva based 11ty themes](https://elva.scott.ee).
 - Author: [Scott Evans](https://scott.ee)
@@ -64,14 +64,10 @@ export default async function (eleventyConfig) {
 
   // Passthrough -------------------------------------
 
-  eleventyConfig.addPassthroughCopy({
-    './content/assets/img/favicon.ico': './favicon.ico'
-  });
+  eleventyConfig.addPassthroughCopy({'./content/assets/img/favicon.ico': './favicon.ico'});
   eleventyConfig.addPassthroughCopy({ './content/assets/img': './assets/img' });
   eleventyConfig.addPassthroughCopy({ './content/assets/svg': './assets/svg' });
-  eleventyConfig.addPassthroughCopy({
-    [`./themes/${settings.theme}/fonts`]: './assets/fonts'
-  });
+  eleventyConfig.addPassthroughCopy({[`./themes/${settings.theme}/fonts`]: './assets/fonts'});
   eleventyConfig.addPassthroughCopy({
     './content/assets/files': './assets/files'
   });
