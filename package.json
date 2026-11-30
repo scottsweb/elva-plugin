@@ -14,6 +14,11 @@
     "format": "prettier . --check",
     "format:fix": "prettier . --write"
   },
+  "files": [
+    "index.js",
+    "cli/",
+    "elva/"
+  ],
   "license": "MIT",
   "allowScripts": {
     "sharp": true
