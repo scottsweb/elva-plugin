@@ -108,7 +108,21 @@ Your `content/_data/settings.json` contains all static configuration:
   "cdn": false,
   "toc": [2, 3],
   "templates": ["robots", "sitemap", "manifest", "blogroll", "search", "feed"],
-  "plugins": ["rss", "render", "anchors", "syntaxhighlight", "embeds"],
+  "plugins": [
+    "rss",
+    "render",
+    "anchors",
+    "syntaxhighlight",
+    "embeds",
+    "markdown-ins",
+    "markdown-mark",
+    "markdown-sub",
+    "markdown-sup",
+    "markdown-anchor",
+    "markdown-attrs",
+    "markdown-figures",
+    "markdown-toc"
+  ],
   "norobots": true,
   "images": {
     "widths": [300, 600, 1200, 2400, "auto"],
@@ -152,7 +166,7 @@ Control which optional plugins are loaded. The default is for all optional plugi
 }
 ```
 
-This disables `embeds`. Four plugins are always enabled: `htmlbase`, `i18n`, `images`, and `navigation`.
+This disables `embeds` and all markdown extensions. Four plugins are always enabled: `htmlbase`, `i18n`, `images`, and `navigation`.
 
 ### `norobots`
 

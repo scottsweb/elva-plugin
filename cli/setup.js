@@ -122,20 +122,6 @@ const setupSite = async () => {
 		default: getProperty(packageJson, 'location')
 	});
 
-	const tocChoices = [
-		{ name: 'H1', value: 1 },
-		{ name: 'H2', value: 2, checked: true },
-		{ name: 'H3', value: 3, checked: true },
-		{ name: 'H4', value: 4 },
-		{ name: 'H5', value: 5 },
-		{ name: 'H6', value: 6 }
-	];
-
-	const toc = await checkbox({
-		message: 'Table of Contents levels:',
-		choices: tocChoices
-	});
-
 	const templateChoices = [
 		{ name: 'robots.txt', value: 'robots', checked: true },
 		{ name: 'Sitemaps', value: 'sitemap', checked: true },
@@ -155,12 +141,34 @@ const setupSite = async () => {
 		{ name: 'Render', value: 'render', checked: true },
 		{ name: 'ID Attributes', value: 'anchors', checked: true },
 		{ name: 'Syntax Highlight', value: 'syntaxhighlight', checked: true },
-		{ name: 'Embeds', value: 'embeds', checked: true }
+		{ name: 'Embeds', value: 'embeds', checked: true },
+		{ name: 'Markdown: Insert', value: 'markdown-ins', checked: true },
+		{ name: 'Markdown: Mark', value: 'markdown-mark', checked: true },
+		{ name: 'Markdown: Subscript', value: 'markdown-sub', checked: true },
+		{ name: 'Markdown: Superscript', value: 'markdown-sup', checked: true },
+		{ name: 'Markdown: Anchor links', value: 'markdown-anchor', checked: true },
+		{ name: 'Markdown: Attributes', value: 'markdown-attrs', checked: true },
+		{ name: 'Markdown: Image figures', value: 'markdown-figures', checked: true },
+		{ name: 'Markdown: TOC', value: 'markdown-toc', checked: true }
 	];
 
 	const plugins = await checkbox({
 		message: 'Plugins to load:',
 		choices: pluginChoices
+	});
+
+	const tocChoices = [
+		{ name: 'H1', value: 1 },
+		{ name: 'H2', value: 2, checked: true },
+		{ name: 'H3', value: 3, checked: true },
+		{ name: 'H4', value: 4 },
+		{ name: 'H5', value: 5 },
+		{ name: 'H6', value: 6 }
+	];
+
+	const toc = await checkbox({
+		message: 'Table of Contents levels:',
+		choices: tocChoices
 	});
 
 	const imageFormatChoices = [

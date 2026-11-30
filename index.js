@@ -78,7 +78,7 @@ export default async function elva(eleventyConfig) {
 		throw new Error('[elva] No default locale found in content/_data/locales.json. Set "default": true on one locale.');
 	}
 	const enabledTemplates = settings.templates || ['robots', 'sitemap', 'manifest', 'blogroll', 'search', 'feed'];
-	const enabledPlugins = settings.plugins || ['rss', 'render', 'anchors', 'syntaxhighlight', 'embeds'];
+	const enabledPlugins = settings.plugins || ['rss', 'render', 'anchors', 'syntaxhighlight', 'embeds', 'markdown-ins', 'markdown-mark', 'markdown-sub', 'markdown-sup', 'markdown-anchor', 'markdown-attrs', 'markdown-figures', 'markdown-toc'];
 
 	const hasGlobalFeed = '_rss' in eleventyConfig.collections;
 
@@ -192,14 +192,14 @@ export default async function elva(eleventyConfig) {
 	);
 
 	eleventyConfig.amendLibrary('md', (mdLib) => {
-		mdLib.use(markdownItIns);
-		mdLib.use(markdownItMark);
-		mdLib.use(markdownItSub);
-		mdLib.use(markdownItSup);
-		mdLib.use(markdownItAnchor, { slugify });
-		mdLib.use(markdownItAttrs);
-		mdLib.use(markdownItImageFigures, { figcaption: true });
-		mdLib.use(markdownItToc, {
+		if (isPluginEnabled('markdown-ins')) mdLib.use(markdownItIns);
+		if (isPluginEnabled('markdown-mark')) mdLib.use(markdownItMark);
+		if (isPluginEnabled('markdown-sub')) mdLib.use(markdownItSub);
+		if (isPluginEnabled('markdown-sup')) mdLib.use(markdownItSup);
+		if (isPluginEnabled('markdown-anchor')) mdLib.use(markdownItAnchor, { slugify });
+		if (isPluginEnabled('markdown-attrs')) mdLib.use(markdownItAttrs);
+		if (isPluginEnabled('markdown-figures')) mdLib.use(markdownItImageFigures, { figcaption: true });
+		if (isPluginEnabled('markdown-toc')) mdLib.use(markdownItToc, {
 			slugify,
 			includeLevel: settings.toc || [2, 3]
 		});
