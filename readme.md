@@ -66,12 +66,10 @@ export default async function (eleventyConfig) {
   // Passthrough -------------------------------------
 
   eleventyConfig.addPassthroughCopy({'./content/assets/img/favicon.ico': './favicon.ico'});
-  eleventyConfig.addPassthroughCopy({ './content/assets/img': './assets/img' });
-  eleventyConfig.addPassthroughCopy({ './content/assets/svg': './assets/svg' });
+  eleventyConfig.addPassthroughCopy({'./content/assets/img': './assets/img'});
+  eleventyConfig.addPassthroughCopy({'./content/assets/svg': './assets/svg'});
   eleventyConfig.addPassthroughCopy({[`./themes/${settings.theme}/fonts`]: './assets/fonts'});
-  eleventyConfig.addPassthroughCopy({
-    './content/assets/files': './assets/files'
-  });
+  eleventyConfig.addPassthroughCopy({'./content/assets/files': './assets/files'});
 
   // theme-specific stuff...
 
@@ -294,3 +292,4 @@ You can use the CLI to manage languages and content directly from the command li
 ## To-do
 
 - **Custom `dir` support** — Allow projects to override Eleventy's `dir` config (`input`, `data`, etc.) and have the plugin and CLI respect those paths. Currently the plugin and CLI assume `content/_data/` for data files and `elva/` at project root. Needs a clean approach for both the plugin (via `addPlugin` options) and the CLI (which can't access `eleventyConfig`).
+- **Move `badbots` to the plugin** — The `robots.txt` virtual template lives in the plugin but depends on `content/_data/badbots.js` from elva. We need to fix that, perhaps move it to a shortcode?
