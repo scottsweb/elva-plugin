@@ -1,8 +1,7 @@
 // Imports --------------------------------------------
 
-import { fileURLToPath } from 'node:url';
-import { dirname, join, resolve } from 'node:path';
 import fs from 'node:fs';
+import { resolve } from 'node:path';
 import { I18nPlugin, HtmlBasePlugin, RenderPlugin, IdAttributePlugin } from '@11ty/eleventy';
 import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
 import eleventyNavigationPlugin from '@11ty/eleventy-navigation';
@@ -25,15 +24,7 @@ import slugify from '@sindresorhus/slugify';
 import { autoImportFilters, autoImportPlugins, autoImportTransforms, autoImportShortcodes } from './elva/utils/autoimport.js';
 import pluginEmbedEverythingConfig from './elva/config/embeds.js';
 import pluginImageTransformConfig from './elva/config/images.js';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
-
-async function loadDataFile(filename) {
-	const filepath = join(process.cwd(), 'content', '_data', filename);
-	if (!fs.existsSync(filepath)) return {};
-	return JSON.parse(fs.readFileSync(filepath, 'utf-8'));
-}
+import { loadDataFile, getTemplate } from './elva/utils/utils.js';
 
 export default async function elva(eleventyConfig) {
 
@@ -94,48 +85,29 @@ export default async function elva(eleventyConfig) {
 	const isTemplateEnabled = (name) => enabledTemplates.includes(name);
 	const isPluginEnabled = (name) => enabledPlugins.includes(name);
 
-	const resolveTemplate = (name) => {
-		const projectPath = join(process.cwd(), 'elva', 'templates', name);
-		const pluginPath = join(__dirname, 'elva', 'templates', name);
-		if (fs.existsSync(projectPath)) {
-			return fs.readFileSync(projectPath, 'utf-8');
-		}
-		return fs.readFileSync(pluginPath, 'utf-8');
-	};
-
-	const robotsTemplate = isTemplateEnabled('robots') ? resolveTemplate('robots.njk') : null;
-	const sitemapTemplate = isTemplateEnabled('sitemap') ? resolveTemplate('sitemap.njk') : null;
-	const sitemapIndexTemplate = isTemplateEnabled('sitemap') ? resolveTemplate('sitemap-index.njk') : null;
-	const manifestTemplate = isTemplateEnabled('manifest') ? resolveTemplate('manifest.njk') : null;
-	const blogrollXMLTemplate = isTemplateEnabled('blogroll') ? resolveTemplate('blogroll.xml.njk') : null;
-	const searchApiTemplate = isTemplateEnabled('search') ? resolveTemplate('search.json.njk') : null;
-	const feedXslTemplate = isTemplateEnabled('feed') ? resolveTemplate('feed.xsl.njk') : null;
-	const feedXmlTemplate = isTemplateEnabled('feed') ? resolveTemplate('feed.xml.njk') : null;
-	const feedJsonTemplate = isTemplateEnabled('feed') ? resolveTemplate('feed.json.njk') : null;
-
 	if (isTemplateEnabled('robots')) {
-		eleventyConfig.addTemplate('robots.njk', robotsTemplate);
+		eleventyConfig.addTemplate('robots.njk', getTemplate('robots.njk'));
 	}
 
 	if (isTemplateEnabled('sitemap') && Object.keys(locales).length > 1) {
-		eleventyConfig.addTemplate('sitemap-index.njk', sitemapIndexTemplate);
+		eleventyConfig.addTemplate('sitemap-index.njk', getTemplate('sitemap-index.njk'));
 	}
 
 	for (let [key] of Object.entries(locales)) {
 		if (isTemplateEnabled('sitemap')) {
-			eleventyConfig.addTemplate(key + '-sitemap.njk', sitemapTemplate, { lang: key });
+			eleventyConfig.addTemplate(key + '-sitemap.njk', getTemplate('sitemap.njk'), { lang: key });
 		}
 		if (isTemplateEnabled('manifest')) {
-			eleventyConfig.addTemplate(key + '-manifest.njk', manifestTemplate, { lang: key });
+			eleventyConfig.addTemplate(key + '-manifest.njk', getTemplate('manifest.njk'), { lang: key });
 		}
 		if (isTemplateEnabled('blogroll')) {
-			eleventyConfig.addTemplate(key + '-blogroll.xml.njk', blogrollXMLTemplate, { lang: key });
+			eleventyConfig.addTemplate(key + '-blogroll.xml.njk', getTemplate('blogroll.xml.njk'), { lang: key });
 		}
 		if (isTemplateEnabled('search')) {
-			eleventyConfig.addTemplate(key + '-search-api.json.njk', searchApiTemplate, { lang: key, collection: '_search' });
+			eleventyConfig.addTemplate(key + '-search-api.json.njk', getTemplate('search.json.njk'), { lang: key, collection: '_search' });
 		}
 		if (isTemplateEnabled('feed')) {
-			eleventyConfig.addTemplate(key + '-feed.xsl.njk', feedXslTemplate, { lang: key });
+			eleventyConfig.addTemplate(key + '-feed.xsl.njk', getTemplate('feed.xsl.njk'), { lang: key });
 		}
 
 		if (isTemplateEnabled('feed')) {
@@ -144,14 +116,14 @@ export default async function elva(eleventyConfig) {
 
 				const feedSlug = hasGlobalFeed ? collectionName : (collectionName === 'posts' ? 'feed' : collectionName);
 
-				eleventyConfig.addTemplate(key + '-' + collectionName + '-feed.xml.njk', feedXmlTemplate, {
+				eleventyConfig.addTemplate(key + '-' + collectionName + '-feed.xml.njk', getTemplate('feed.xml.njk'), {
 					lang: key,
 					collectionName,
 					collectionTag: `_${collectionName}`,
 					label: config.label,
 					feedSlug
 				});
-				eleventyConfig.addTemplate(key + '-' + collectionName + '-feed.json.njk', feedJsonTemplate, {
+				eleventyConfig.addTemplate(key + '-' + collectionName + '-feed.json.njk', getTemplate('feed.json.njk'), {
 					lang: key,
 					collectionName,
 					collectionTag: `_${collectionName}`,
@@ -161,13 +133,13 @@ export default async function elva(eleventyConfig) {
 			}
 
 			if (hasGlobalFeed) {
-				eleventyConfig.addTemplate(key + 'feed.xml.njk', feedXmlTemplate, {
+				eleventyConfig.addTemplate(key + 'feed.xml.njk', getTemplate('feed.xml.njk'), {
 					lang: key,
 					collectionName: 'rss',
 					collectionTag: '_rss',
 					feedSlug: 'feed'
 				});
-				eleventyConfig.addTemplate(key + 'feed.json.njk', feedJsonTemplate, {
+				eleventyConfig.addTemplate(key + 'feed.json.njk', getTemplate('feed.json.njk'), {
 					lang: key,
 					collectionName: 'rss',
 					collectionTag: '_rss',
