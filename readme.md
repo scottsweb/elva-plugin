@@ -36,7 +36,7 @@ npm install --save-dev elva-plugin
 In your `.eleventy.js`:
 
 ```js
-import elva from '@elva/plugin';
+import elva from 'elva-plugin';
 import settings from './content/_data/settings.json' with { type: 'json' };
 
 export default async function (eleventyConfig) {
