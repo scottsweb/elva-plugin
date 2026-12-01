@@ -40,6 +40,7 @@ import elva from 'elva-plugin';
 import settings from './content/_data/settings.json' with { type: 'json' };
 
 export default async function (eleventyConfig) {
+
   // Computed Settings ------------------------------
 
   eleventyConfig.addGlobalData('settings', {
@@ -64,17 +65,11 @@ export default async function (eleventyConfig) {
 
   // Passthrough -------------------------------------
 
-  eleventyConfig.addPassthroughCopy({
-    './content/assets/img/favicon.ico': './favicon.ico'
-  });
+  eleventyConfig.addPassthroughCopy({'./content/assets/img/favicon.ico': './favicon.ico'});
   eleventyConfig.addPassthroughCopy({ './content/assets/img': './assets/img' });
   eleventyConfig.addPassthroughCopy({ './content/assets/svg': './assets/svg' });
-  eleventyConfig.addPassthroughCopy({
-    [`./themes/${settings.theme}/fonts`]: './assets/fonts'
-  });
-  eleventyConfig.addPassthroughCopy({
-    './content/assets/files': './assets/files'
-  });
+  eleventyConfig.addPassthroughCopy({[`./themes/${settings.theme}/fonts`]: './assets/fonts'});
+  eleventyConfig.addPassthroughCopy({'./content/assets/files': './assets/files'});
 
   // theme-specific stuff...
 
