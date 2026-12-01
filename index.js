@@ -2,6 +2,7 @@
 
 import fs from 'node:fs';
 import { resolve } from 'node:path';
+import EleventyFetch from '@11ty/eleventy-fetch';
 import { I18nPlugin, HtmlBasePlugin, RenderPlugin, IdAttributePlugin } from '@11ty/eleventy';
 import { eleventyImageTransformPlugin } from '@11ty/eleventy-img';
 import eleventyNavigationPlugin from '@11ty/eleventy-navigation';
@@ -48,6 +49,25 @@ export default async function elva(eleventyConfig) {
 		...projectSettings,
 		year: new Date().getFullYear(),
 		theme: process.env.ELVA_THEME || projectSettings.theme || settings.theme || 'default'
+	});
+
+	// Fetch BadBots Data -----------------------------
+
+	eleventyConfig.addGlobalData('badbots', async () => {
+		if (eleventyConfig.globalData?.settings?.norobots === false) {
+			return '';
+		}
+		try {
+			let url = 'https://raw.githubusercontent.com/ai-robots-txt/ai.robots.txt/refs/heads/main/robots.txt';
+
+			return EleventyFetch(url, {
+				duration: '1w',
+				type: 'text'
+			});
+		} catch (error) {
+			eleventyConfig.logger.warn(`[elva] Failed to fetch bad bots: ${error.message}`);
+			return '';
+		}
 	});
 
 	// Watch Targets ----------------------------------
