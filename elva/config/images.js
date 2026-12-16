@@ -32,6 +32,10 @@ export default (eleventyConfig, settings) => {
 		svgShortCircuit: true,
 		urlPath: '/assets/img/',
 
+		// when the CDN is on, nothing is written to disk and the CDN does the
+		// resizing, so skip sharp encoding entirely and only read image metadata
+		statsOnly: cdnify,
+
 		// generate CDN urls when turned on
 		urlFormat: cdnify
 			? function ({ src, width }) {
