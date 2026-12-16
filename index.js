@@ -44,12 +44,21 @@ export default async function elva(eleventyConfig) {
 	}
 
 	// merge file settings with project-provided env values, allow theme to be overwritten by environment variable
-	eleventyConfig.addGlobalData('settings', {
+	const mergedSettings = {
 		...settings,
 		...projectSettings,
 		year: new Date().getFullYear(),
 		theme: process.env.ELVA_THEME || projectSettings.theme || settings.theme || 'default'
-	});
+	};
+
+	// a url without a protocol silently produces broken links, fail instead
+	if (!/^https?:\/\//.test(mergedSettings.url)) {
+		throw new Error(
+			`[elva] settings.url must be a full url including the protocol (e.g. https://example.com). Received: ${JSON.stringify(mergedSettings.url)}. Check the URL environment variable.`
+		);
+	}
+
+	eleventyConfig.addGlobalData('settings', mergedSettings);
 
 	// Fetch BadBots Data -----------------------------
 
