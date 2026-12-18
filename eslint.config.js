@@ -10,7 +10,13 @@ export default defineConfig([
 		...js.configs.recommended
 	},
 	{
-		files: ['**/*.{js,mjs,cjs}', '**/*.11tydata.js', 'cli/**/*.{js,mjs,cjs}', 'elva/**/*.{js,mjs,cjs}', 'index.js'],
+		files: [
+			'**/*.{js,mjs,cjs}',
+			'**/*.11tydata.js',
+			'cli/**/*.{js,mjs,cjs}',
+			'elva/**/*.{js,mjs,cjs}',
+			'index.js'
+		],
 		languageOptions: { globals: { ...globals.node } }
 	}
 ]);

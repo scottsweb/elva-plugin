@@ -1,0 +1,5 @@
+# hand-formatted, whitespace-sensitive output templates (JSON/XML/robots.txt).
+elva/templates/
+
+# machine-managed lockfile — npm owns its formatting
+package-lock.json

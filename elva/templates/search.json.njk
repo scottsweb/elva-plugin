@@ -5,13 +5,13 @@ eleventyExcludeFromCollections: true
 seo:
   excludeFromSitemap: true
 ---
-
 {
     "api_url": "{{ permalink | htmlBaseUrl(settings.url) }}",
     "language": "{{ page.lang }}",
     "url": "{{ "/" | htmlBaseUrl(settings.url) }}",
     "icon": "{{ "/assets/img/icon-512.png" | htmlBaseUrl(settings.url) | cdnify }}",
-    "data": [{% set counter = loop %}{%- for post in collections[collection] | languagefilter(page.lang)| reverse %}
+    "data": [
+        {%- for post in collections[collection] | languagefilter(page.lang)| reverse %}
             {%- set absolutePostUrl = post.url | htmlBaseUrl(settings.url) %}
             {
                 "id": {{ loop.index }},
@@ -24,5 +24,6 @@ seo:
                 "keywords": "{{ post.content | indexer }}",
                 "tags": [{% set comma = joiner(",") %}{% for tag in post.data.tags %}{{ comma() }}"{{ tag }}"{% endfor %}]
             }
-            {%- if not loop.last %},{% endif %}{%- endfor %}]
+            {%- if not loop.last %},{% endif %}
+        {%- endfor %}]
 }
