@@ -47,7 +47,7 @@
 		"@11ty/eleventy-plugin-rss": "^3.1.0",
 		"@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
 		"@11ty/import": "^3.0.0-beta.13",
-		"@inquirer/prompts": "^9.0.0",
+		"@inquirer/prompts": "^10.0.1",
 		"@minify-html/node": "^0.18.1",
 		"@sindresorhus/slugify": "^4.0.1",
 		"alpinejs": "^3.17.5",
