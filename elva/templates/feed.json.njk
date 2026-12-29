@@ -31,7 +31,7 @@ seo:
             "image": "{{ image | cdnify }}",
             "content_html": {% if post.templateContent %}{{ post.templateContent | renderTransforms | htmlToAbsoluteUrls(absolutePostUrl) | dump | safe }}{% else %}""{% endif %},
             "date_published": "{{ post.date | dateToRfc3339 }}",
-            "language": "{{ post.lang }}",
+            "language": "{{ post.page.lang }}",
             "tags": [{% set comma = joiner(",") %}{% for tag in post.data.tags | filterprivatetags %}{{ comma() }}"{{ tag }}"{% endfor %}]
         }
         {%- if not loop.last %},{% endif %}
